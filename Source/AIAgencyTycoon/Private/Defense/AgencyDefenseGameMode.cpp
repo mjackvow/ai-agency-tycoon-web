@@ -13,6 +13,8 @@
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "HAL/PlatformTime.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Materials/MaterialInterface.h"
 
 AAgencyDefenseGameMode::AAgencyDefenseGameMode()
 {
@@ -59,13 +61,48 @@ void AAgencyDefenseGameMode::BeginPlay()
 void AAgencyDefenseGameMode::BuildArena()
 {
     UStaticMesh* Cube = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
-    AStaticMeshActor* Floor = GetWorld()->SpawnActor<AStaticMeshActor>(CellToWorld(FIntPoint(0, 0), -10.f), FRotator::ZeroRotator);
-    if (Floor)
+    UMaterialInterface* Material = LoadObject<UMaterialInterface>(nullptr,
+        TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
+    const auto Tint = [&](FLinearColor Color)
     {
-        Floor->SetMobility(EComponentMobility::Movable);
-        Floor->GetStaticMeshComponent()->SetStaticMesh(Cube);
-        Floor->SetActorLocation(FVector((Columns - 1) * CellSize * .5f, (Rows - 1) * CellSize * .5f, -10.f));
-        Floor->SetActorScale3D(FVector(Columns * CellSize / 100.f, Rows * CellSize / 100.f, .15f));
+        auto* Instance = Material ? UMaterialInstanceDynamic::Create(Material, this) : nullptr;
+        if (Instance) Instance->SetVectorParameterValue(TEXT("Color"), Color);
+        return Instance;
+    };
+    auto* FloorTint = Tint(FLinearColor(.12f, .17f, .23f));
+    auto* RailTint = Tint(FLinearColor(.21f, .29f, .38f));
+    auto* LaneTint = Tint(FLinearColor(.48f, .19f, .12f));
+    auto* CoreTint = Tint(FLinearColor(.15f, .62f, .59f));
+    const FVector Center((Columns - 1) * CellSize * .5f, (Rows - 1) * CellSize * .5f, 0);
+    const auto ArenaBox = [&](FVector Pos, FVector Size, UMaterialInstanceDynamic* TintMaterial, bool bSolid = false)
+    {
+        if (!Cube) return;
+        if (auto* Actor = GetWorld()->SpawnActor<AStaticMeshActor>(Pos, FRotator::ZeroRotator))
+        {
+            auto* Mesh = Actor->GetStaticMeshComponent();
+            Mesh->SetMobility(EComponentMobility::Movable);
+            Mesh->SetStaticMesh(Cube);
+            if (TintMaterial) Mesh->SetMaterial(0, TintMaterial);
+            Mesh->SetCollisionProfileName(bSolid ? TEXT("BlockAll") : TEXT("NoCollision"));
+            Actor->SetActorScale3D(Size / 100.f);
+        }
+    };
+    const double HalfX = Columns * CellSize * .5;
+    const double HalfY = Rows * CellSize * .5;
+    ArenaBox(Center + FVector(0, 0, -8), FVector(2 * HalfX, 2 * HalfY, 16), FloorTint, true);
+    // Side rails, sill and floor markings stay outside the routing simulation.
+    for (const double Side : {-1., 1.})
+        ArenaBox(Center + FVector(0, Side * (HalfY + 12), 24), FVector(2 * HalfX + 42, 22, 48), RailTint);
+    ArenaBox(Center + FVector(HalfX + 12, 0, 24), FVector(22, 2 * HalfY, 48), RailTint);
+    auto* GuideTint = Tint(FLinearColor(.19f, .25f, .31f));
+    for (int32 Col = 1; Col < Columns; ++Col)
+        ArenaBox(FVector((Col - .5) * CellSize, Center.Y, .5), FVector(2, 2 * HalfY, 1), GuideTint);
+    for (int32 Row = 1; Row < Rows; ++Row)
+        ArenaBox(FVector(Center.X, (Row - .5) * CellSize, .5), FVector(2 * HalfX, 2, 1), GuideTint);
+    for (const int32 Row : {2, 5, 8})
+    {
+        ArenaBox(CellToWorld(FIntPoint(0, Row), 1.5f), FVector(CellSize * .75f, CellSize * .75f, 2), LaneTint);
+        ArenaBox(CellToWorld(FIntPoint(11, Row), 1.5f), FVector(CellSize * .82f, CellSize * .82f, 2), CoreTint);
     }
     GetWorld()->SpawnActor<ADirectionalLight>(FVector(0, 0, 1000), FRotator(-60.f, -30.f, 0.f));
     GetWorld()->SpawnActor<ASkyLight>();

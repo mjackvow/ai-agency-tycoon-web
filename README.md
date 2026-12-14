@@ -50,3 +50,7 @@ Python tests cover manifest integrity/path safety, clock spoof/replay/cache tamp
 
 To create the source handoff ZIP: `python Tools/package_source.py`. No deployment, upload, purchase or external publication is performed.
 
+
+## Browser edition
+
+The separate [browser build](web/README.md) runs on desktop and phone browsers while preserving the Unreal project for native packaging. The repository-root Vercel configuration builds and serves only `web/dist`.

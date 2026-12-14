@@ -80,8 +80,7 @@ FName AAgencyPlayerController::GetNextTask() const
 
 void AAgencyPlayerController::Interact()
 {
-    AActor* Actor = nullptr;
-    const FName Station = GetFocusedStation(&Actor);
+    const FName Station = GetFocusedStation();
     if (Station.IsNone()) return;
     if (Station == TEXT("GarageDoor") || Station == TEXT("FacilityDoor"))
     {
@@ -89,9 +88,9 @@ void AAgencyPlayerController::Interact()
         const FName UnlockTask = bGarage ? FName(TEXT("GarageLease")) : FName(TEXT("FacilityDeal"));
         if (ToDo->GetTaskStatus(UnlockTask) == EAgencyTaskStatus::Completed)
         {
-            Actor->SetActorEnableCollision(false);
-            Actor->SetActorHiddenInGame(true);
-            ToDo->StatusMessage = bGarage ? TEXT("Workshop access granted.") : TEXT("Data center access granted.");
+            auto* Mode = GetWorld()->GetAuthGameMode<AAgencyGameMode>();
+            if (Mode && Mode->OpenCampaignDoor(Station))
+                ToDo->StatusMessage = bGarage ? TEXT("Opening the workshop.") : TEXT("Opening the data center.");
         }
         else ToDo->StatusMessage = bGarage ? TEXT("Sign the workshop lease first.") : TEXT("Agree on the data center takeover first.");
         return;

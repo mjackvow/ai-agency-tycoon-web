@@ -21,3 +21,14 @@ The environment exposed bundled Python 3.12 and cryptography 50.0.2. Unreal/Blen
 
 See BuildAndUpload.md for the actual engine build and preview path. A source archive passing Python tests is not a compiled game.
 
+
+## December 14 3D review branch
+
+Passed 30 Python tests, the C++17 door clearance and easing test, and the project verifier. Blender 4.3.2 generated all four FBX assets. No Unreal 5.5 editor or build tool was available. Before merging, run the walkthrough in [Gameplay](Gameplay.md), including the two door gates, a fresh and legacy save, and a full Cyber Strike round. These source changes are not a compiled or packaged game.
+
+To check the engine-independent door profile with a C++17 compiler:
+
+```sh
+c++ -std=c++17 -Wall -Wextra -Werror Tests/test_spatial_rules.cpp -o /tmp/agency-spatial-test
+/tmp/agency-spatial-test
+```

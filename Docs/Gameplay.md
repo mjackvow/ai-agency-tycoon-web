@@ -44,3 +44,11 @@ The network activity requires reciprocal ports, both client sinks, and no discon
 The Unreal greybox tests the walk-up task loop at player eye height with no paid asset work. The 8 × 7 m bedroom is asymmetric, with salvage and assembly on the left and networking on the right. The 11 × 7 m workshop keeps its equipment against the north side and its circulation lane clear. The 14 × 7 m data center uses repeated rack bays around a central aisle, with the operations terminal deliberately off-center. The two partition openings each have 2.4 m clear width and height. The doors have distinct task requirements and reveal the actual destination when opened. The room shape and task positions still need a walk-through before committing to final art.
 
 Engine API reference: [Unreal Engine 5.5 game mode and player starts](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AGameModeBase?application_version=5.5).
+
+## Spatial pass
+
+A green marker points to your next usable station, detouring to a workspace entrance when it is still closed. After completing the lease or takeover, look at the corresponding door and press E. Its panel retracts into the partition to reveal the next room. The 240 cm opening, persistent task gates, station IDs and rewards are unchanged. Look for warm fixtures in the bedroom, amber work lanes in the garage, and cool aisle markings in the data center.
+
+Equipment status bars turn on as the corresponding saved milestones are completed. The bedroom laptop and the campaign rack housings use the optional Blender meshes if imported. Separate collision hulls keep interaction and movement the same when those assets are absent. Cyber Strike marks the three threat entry cells in amber and the three server pads in teal while leaving grid routing and placement unchanged.
+
+For the in-engine review, test the first marker from a clean save, both locked and unlocked door interactions, no clipping when walking up to a closed panel, and the marker handoff after walking through. Repeat with and without imported meshes. In Cyber Strike, try placing a firewall near an entrance and confirm the old route protection still applies.

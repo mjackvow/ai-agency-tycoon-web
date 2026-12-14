@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10151b"><meta name="description" content="A first-person AI startup tycoon. Build your first server, earn contracts and take over a data center.">
+  <title>AI Agency Tycoon</title>
+</head>
+<body>
+<main id="game">
+  <div id="view"></div>
+  <div class="hud" hidden>
+    <header class="top"><div class="identity"><div class="monogram">AI</div><div><span>FIELD BUILD / 01</span><strong>AGENCY TYCOON</strong></div></div><div class="toolbar"><button id="help" type="button" aria-label="Controls">?</button><button id="defense" type="button">Cyber Strike</button></div></header>
+    <div class="mission"><p class="eyebrow" id="zone">01 / THE BEDROOM</p><h1 id="objective">The first machine</h1><p id="description"></p><div class="mission-bottom"><span id="progress"></span><strong id="cash"></strong></div></div>
+    <div class="radar" id="radar"><span id="arrow" aria-hidden="true">↑</span><span id="distance"></span></div>
+    <div class="crosshair" aria-hidden="true"></div>
+    <div class="feedback"><p id="status" role="status" aria-live="polite"></p><button id="use" type="button" hidden></button><span id="hint">WASD to move · Drag or click to look · E to use</span></div>
+    <div class="touch-controls"><div id="stick" aria-label="Touch joystick"><i></i></div><div class="dpad" aria-label="Movement buttons"><button data-key="KeyW" aria-label="Move forward">▲</button><button data-key="KeyA" aria-label="Move left">◀</button><button data-key="KeyS" aria-label="Move backward">▼</button><button data-key="KeyD" aria-label="Move right">▶</button></div></div>
+  </div>
+  <section id="intro" class="launch">
+    <div class="launch-inner"><div class="kicker"><span></span> THE FOUNDER CAMPAIGN</div><h1>AI Agency<br><em>Tycoon</em></h1>
+      <p>One salvaged server. One paying client. Build an AI company room by room, from a bedroom workbench to your own data center.</p>
+      <div class="launch-actions"><button id="start" type="button">Enter the bedroom <span>↗</span></button><button id="intro-controls" type="button">Controls</button></div>
+      <small id="availability">3D browser edition · Progress saved on this device</small>
+    </div>
+    <div class="chapters"><b>01 <span>Bedroom</span></b><b>02 <span>Workshop</span></b><b>03 <span>Data center</span></b></div>
+  </section>
+  <section class="overlay" id="puzzle" aria-label="Current activity" hidden></section>
+  <section class="overlay" id="strike" aria-label="Cyber Strike" hidden></section>
+  <dialog id="guide"><form method="dialog"><button type="submit" class="x" aria-label="Close">×</button></form><div class="eyebrow">FIELD MANUAL</div><h2>Get to work.</h2><dl><dt>Desktop</dt><dd>WASD to walk, drag to look. Click the world to lock your mouse if supported. E interacts and Esc unlocks the mouse or closes a puzzle.</dd><dt>Phone</dt><dd>Move with the left stick or arrows. Drag the room to look around. Tap the action button when it appears.</dd><dt>Progress</dt><dd>Follow the objective and distance marker. Start close to the salvage shelf, then build the server at the bench. Your campaign saves automatically in this browser.</dd><dt>Cyber Strike</dt><dd>A separate 3D defense training scenario. Your founder campaign remains intact.</dd></dl></dialog>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body></html>
