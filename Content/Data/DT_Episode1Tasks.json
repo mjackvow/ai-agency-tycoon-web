@@ -1,0 +1,44 @@
+[
+  {
+    "Name": "WireBedroom", "Order": 0, "Title": "01  Wire your bedroom workstation",
+    "Story": "One used laptop. Two working endpoints. Make the connection.",
+    "Episode": 1, "Prerequisites": [], "Kind": "Network", "MiniGameClass": "None",
+    "CashReward": 100, "RequiredGate": "None", "StartsGate": "None", "GateSeconds": 0,
+    "CameraAnchorTag": "BedroomDeskCamera"
+  },
+  {
+    "Name": "FirstClient", "Order": 1, "Title": "02  Negotiate your first AI contract",
+    "Story": "Keep the deal balanced long enough to earn a client's trust.",
+    "Episode": 1, "Prerequisites": ["WireBedroom"], "Kind": "Negotiation", "MiniGameClass": "None",
+    "CashReward": 150, "RequiredGate": "None", "StartsGate": "None", "GateSeconds": 0,
+    "CameraAnchorTag": "BedroomDeskCamera"
+  },
+  {
+    "Name": "PilotPipeline", "Order": 2, "Title": "03  Connect the client's pilot pipeline",
+    "Story": "A useful pilot must reach both customer systems without leaking data.",
+    "Episode": 1, "Prerequisites": ["FirstClient"], "Kind": "Network", "MiniGameClass": "None",
+    "CashReward": 200, "RequiredGate": "None", "StartsGate": "PilotDeployment", "GateSeconds": 60,
+    "CameraAnchorTag": "BedroomDeskCamera"
+  },
+  {
+    "Name": "RenewContract", "Order": 3, "Title": "04  Renew the contract on fair terms",
+    "Story": "The client asks for more. Balance delivery capacity and a fair price.",
+    "Episode": 1, "Prerequisites": ["PilotPipeline"], "Kind": "Negotiation", "MiniGameClass": "None",
+    "CashReward": 250, "RequiredGate": "PilotDeployment", "StartsGate": "None", "GateSeconds": 0,
+    "CameraAnchorTag": "BedroomDeskCamera"
+  },
+  {
+    "Name": "RackNetwork", "Order": 4, "Title": "05  Route your first server rack",
+    "Story": "The bedroom circuit is full. Prepare the rack for a bigger team.",
+    "Episode": 1, "Prerequisites": ["RenewContract"], "Kind": "Network", "MiniGameClass": "None",
+    "CashReward": 350, "RequiredGate": "None", "StartsGate": "None", "GateSeconds": 0,
+    "CameraAnchorTag": "BedroomDeskCamera"
+  },
+  {
+    "Name": "GarageLease", "Order": 5, "Title": "06  Sign the garage studio lease",
+    "Story": "Episode 2 begins: a garage, your first employee, and real infrastructure.",
+    "Episode": 1, "Prerequisites": ["RackNetwork"], "Kind": "Negotiation", "MiniGameClass": "None",
+    "CashReward": 500, "RequiredGate": "None", "StartsGate": "None", "GateSeconds": 0,
+    "CameraAnchorTag": "BedroomDeskCamera"
+  }
+]

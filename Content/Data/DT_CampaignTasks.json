@@ -1,0 +1,216 @@
+[
+  {
+    "Name": "CollectParts",
+    "Order": 0,
+    "Title": "Pick up salvaged server parts",
+    "Story": "A repair shop donated a spare board and two drives. Pick up the kit from the shelf.",
+    "Episode": 1,
+    "Prerequisites": [],
+    "Kind": "Interaction",
+    "MiniGameClass": "None",
+    "CashReward": 0,
+    "RequiredGate": "None",
+    "StartsGate": "None",
+    "GateSeconds": 0,
+    "CameraAnchorTag": "None",
+    "StationTag": "PartsShelf"
+  },
+  {
+    "Name": "AssembleServer",
+    "Order": 1,
+    "Title": "Build your DIY server",
+    "Story": "Install the salvaged board and drives in the old tower on your workbench.",
+    "Episode": 1,
+    "Prerequisites": [
+      "CollectParts"
+    ],
+    "Kind": "Interaction",
+    "MiniGameClass": "None",
+    "CashReward": 0,
+    "RequiredGate": "None",
+    "StartsGate": "None",
+    "GateSeconds": 0,
+    "CameraAnchorTag": "None",
+    "StationTag": "BedroomBench"
+  },
+  {
+    "Name": "WireBedroom",
+    "Order": 2,
+    "Title": "Wire your bedroom server",
+    "Story": "Connect the server to your local network and test both endpoints.",
+    "Episode": 1,
+    "Prerequisites": [
+      "AssembleServer"
+    ],
+    "Kind": "Network",
+    "MiniGameClass": "None",
+    "CashReward": 100,
+    "RequiredGate": "None",
+    "StartsGate": "None",
+    "GateSeconds": 0,
+    "CameraAnchorTag": "None",
+    "StationTag": "BedroomBench"
+  },
+  {
+    "Name": "FirstClient",
+    "Order": 3,
+    "Title": "Negotiate your first AI contract",
+    "Story": "A local repair shop needs help sorting incoming jobs. Agree on a pilot.",
+    "Episode": 1,
+    "Prerequisites": [
+      "WireBedroom"
+    ],
+    "Kind": "Negotiation",
+    "MiniGameClass": "None",
+    "CashReward": 150,
+    "RequiredGate": "None",
+    "StartsGate": "None",
+    "GateSeconds": 0,
+    "CameraAnchorTag": "None",
+    "StationTag": "BedroomLaptop"
+  },
+  {
+    "Name": "PilotPipeline",
+    "Order": 4,
+    "Title": "Connect the client's pilot pipeline",
+    "Story": "Route the pilot to both customer systems without leaking data.",
+    "Episode": 1,
+    "Prerequisites": [
+      "FirstClient"
+    ],
+    "Kind": "Network",
+    "MiniGameClass": "None",
+    "CashReward": 200,
+    "RequiredGate": "None",
+    "StartsGate": "PilotDeployment",
+    "GateSeconds": 60,
+    "CameraAnchorTag": "None",
+    "StationTag": "BedroomLaptop"
+  },
+  {
+    "Name": "RenewContract",
+    "Order": 5,
+    "Title": "Renew the contract on fair terms",
+    "Story": "The pilot worked. Your client is ready to pay for reliable service.",
+    "Episode": 1,
+    "Prerequisites": [
+      "PilotPipeline"
+    ],
+    "Kind": "Negotiation",
+    "MiniGameClass": "None",
+    "CashReward": 250,
+    "RequiredGate": "PilotDeployment",
+    "StartsGate": "None",
+    "GateSeconds": 0,
+    "CameraAnchorTag": "None",
+    "StationTag": "BedroomLaptop"
+  },
+  {
+    "Name": "RackNetwork",
+    "Order": 6,
+    "Title": "Route your first server rack",
+    "Story": "The DIY tower is running out of capacity. Bring the first rack online.",
+    "Episode": 1,
+    "Prerequisites": [
+      "RenewContract"
+    ],
+    "Kind": "Network",
+    "MiniGameClass": "None",
+    "CashReward": 350,
+    "RequiredGate": "None",
+    "StartsGate": "None",
+    "GateSeconds": 0,
+    "CameraAnchorTag": "None",
+    "StationTag": "BedroomRack"
+  },
+  {
+    "Name": "GarageLease",
+    "Order": 7,
+    "Title": "Sign the garage workshop lease",
+    "Story": "The bedroom is out of space. Sign the lease, then open the workshop door.",
+    "Episode": 1,
+    "Prerequisites": [
+      "RackNetwork"
+    ],
+    "Kind": "Negotiation",
+    "MiniGameClass": "None",
+    "CashReward": 500,
+    "RequiredGate": "None",
+    "StartsGate": "None",
+    "GateSeconds": 0,
+    "CameraAnchorTag": "None",
+    "StationTag": "BedroomLaptop"
+  },
+  {
+    "Name": "GarageUplink",
+    "Order": 8,
+    "Title": "Connect the garage server racks",
+    "Story": "Your first employee needs room to grow. Set up a redundant network for the workshop.",
+    "Episode": 2,
+    "Prerequisites": [
+      "GarageLease"
+    ],
+    "Kind": "Network",
+    "MiniGameClass": "None",
+    "CashReward": 700,
+    "RequiredGate": "None",
+    "StartsGate": "None",
+    "GateSeconds": 0,
+    "CameraAnchorTag": "None",
+    "StationTag": "GarageRack"
+  },
+  {
+    "Name": "FacilityDeal",
+    "Order": 9,
+    "Title": "Agree on the data center takeover",
+    "Story": "Your service has outgrown the workshop. Agree to take over a small data center.",
+    "Episode": 2,
+    "Prerequisites": [
+      "GarageUplink"
+    ],
+    "Kind": "Negotiation",
+    "MiniGameClass": "None",
+    "CashReward": 900,
+    "RequiredGate": "None",
+    "StartsGate": "None",
+    "GateSeconds": 0,
+    "CameraAnchorTag": "None",
+    "StationTag": "GarageTerminal"
+  },
+  {
+    "Name": "FacilityCommission",
+    "Order": 10,
+    "Title": "Commission the data center core",
+    "Story": "Route the core network before the site can accept live customer traffic.",
+    "Episode": 3,
+    "Prerequisites": [
+      "FacilityDeal"
+    ],
+    "Kind": "Network",
+    "MiniGameClass": "None",
+    "CashReward": 1200,
+    "RequiredGate": "None",
+    "StartsGate": "None",
+    "GateSeconds": 0,
+    "CameraAnchorTag": "None",
+    "StationTag": "FacilityRack"
+  },
+  {
+    "Name": "DataCenterOwnership",
+    "Order": 11,
+    "Title": "Accept the data center handover",
+    "Story": "The core is online. Accept the handover at the terminal and take ownership.",
+    "Episode": 3,
+    "Prerequisites": [
+      "FacilityCommission"
+    ],
+    "Kind": "Interaction",
+    "MiniGameClass": "None",
+    "CashReward": 0,
+    "RequiredGate": "None",
+    "StartsGate": "None",
+    "GateSeconds": 0,
+    "CameraAnchorTag": "None",
+    "StationTag": "FacilityTerminal"
+  }
+]
