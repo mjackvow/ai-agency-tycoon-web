@@ -1,0 +1,10 @@
+{
+  "appId": "com.mjackvow.aiagencytycoon",
+  "appName": "AI Agency Tycoon",
+  "webDir": "public",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "backgroundColor": "#10151b"
+  }
+}

@@ -1,0 +1,48 @@
+name: Empire iPhone device build
+on:
+  push:
+    branches: [agentmj/ios-device-test]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: |
+          npm ci --prefix web
+          npm ci --prefix mobile/ios
+          npm test --prefix web
+          npm run sync --prefix mobile/ios
+      - name: Compile device binary and encrypt private test artifact
+        working-directory: mobile/ios
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/agency-derived" \
+            CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION="${GITHUB_RUN_NUMBER}" build
+          bin="$RUNNER_TEMP/agency-derived/Build/Products/Debug-iphoneos/App.app"
+          test -x "$bin/App"
+          test -f "$bin/public/index.html"
+          test -f "$bin/public/world/agency-quantum.glb"
+          file "$bin/App" | grep -E '(Mach-O.*arm64|arm64.*Mach-O)'
+          mkdir -p "$RUNNER_TEMP/agency-package/Payload" artifacts
+          ditto "$bin" "$RUNNER_TEMP/agency-package/Payload/App.app"
+          (cd "$RUNNER_TEMP/agency-package"; zip -qry "$RUNNER_TEMP/Agency-Tycoon-unsigned.ipa" Payload)
+          shasum -a 256 "$RUNNER_TEMP/Agency-Tycoon-unsigned.ipa"
+          openssl cms -encrypt -binary -aes-256-cbc -outform DER \
+            -in "$RUNNER_TEMP/Agency-Tycoon-unsigned.ipa" -out artifacts/Agency-Tycoon-unsigned.ipa.cms artifact-public.pem
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: protected-iphone-test-binary
+          path: mobile/ios/artifacts/Agency-Tycoon-unsigned.ipa.cms
+          if-no-files-found: error
+          retention-days: 3

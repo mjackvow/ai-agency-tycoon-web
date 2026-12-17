@@ -1,0 +1,2 @@
+# Small bundled app images intentionally stored directly in Git.
+*.png -filter -diff -merge -text

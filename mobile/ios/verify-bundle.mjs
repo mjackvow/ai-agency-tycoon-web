@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+const config=JSON.parse(fs.readFileSync('ios/App/App/capacitor.config.json','utf8'));
+assert.equal(config.appId,'com.mjackvow.aiagencytycoon');
+assert(!config.server?.url,'App must not rely on a hosted server');
+const dir='ios/App/App/public';
+const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
+assert.match(html,/EMPIRE EDITION/);
+for(const [,asset] of html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g))assert(fs.statSync(path.join(dir,asset)).size>0);
+for(const file of ['agency-laptop.glb','agency-quantum.glb'])assert.equal(fs.readFileSync(path.join(dir,'world',file)).toString('ascii',0,4),'glTF');
+assert(fs.readdirSync(path.join(dir,'assets')).some(file=>file.startsWith('defense-')));
+console.log('Verified the offline bundle contains the Empire HTML, JS, CSS, defense and both 3D models without a remote app URL.');
